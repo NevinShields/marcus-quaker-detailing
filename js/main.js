@@ -183,8 +183,8 @@ window.addEventListener('scroll',()=>{
     {ic:ic('ceramic-coating.png','Ceramic Coating'),name:'Ceramic Coating',
      img:G('IMG_9296.jpg'),imgs:[G('IMG_9296.jpg'),G('IMG_9760.jpg'),G('IMG_0142.jpg')],
      desc:'Multi-year, glass-hard protection with surreal gloss and hydrophobic performance.',price:'$1,200 – $3,500',
-     long:'Our flagship protection. A 9H ceramic layer chemically bonds to your clear coat, forming a sacrificial barrier against UV, chemicals, and contaminants. We offer 2, 5, and 7-year systems, all installed in a dust-controlled bay.',
-     faqs:[['How long does it last?','From 2 to 7 years depending on the package and maintenance.'],['Is paint correction included?','A single-stage polish is included; deeper correction is add-on.']]},
+     long:'Our partnership with System X offers a 2-year Crystal + Permanent 9H coating. We also offer a 6-year Pro + Permanent 9H coating. These coatings also come with Glass + Ceramic Nano Coating for the windows/glass for full vehicle protection and longevity.',
+     faqs:[['How long does it last?','From 2 to 6 years depending on the package and maintenance.'],['Is paint correction included?','A single-stage polish is included; deeper correction is add-on.']]},
     {ic:ic('paint-correction.png','Paint Correction'),name:'Paint Correction',
      img:G('IMG_9785.jpg'),imgs:[G('IMG_9785.jpg'),G('IMG_0142.jpg'),G('IMG_9296.jpg')],
      desc:'Machine polishing that erases swirls, scratches, and oxidation for a liquid-mirror finish.',price:'$450 – $1,800',
@@ -264,18 +264,24 @@ window.addEventListener('scroll',()=>{
         sumChips=document.getElementById('sumChips'), dashFill=document.getElementById('dashFill'),
         dashTier=document.getElementById('dashTier');
   let mult=1, veh='Sedan';
+  const svcPrice=o=>{const ov=o.dataset['price'+veh];return ov!==undefined?+ov:Math.round(+o.dataset.price*mult);};
   function calc(){
-    let price=0,time=0,chips=[];
+    let price=0,tmin=0,tmax=0,chips=[];
     svcOpts.querySelectorAll('.opt.is-active').forEach(o=>{
-      price+=+o.dataset.price; time+=+o.dataset.time; chips.push(o.dataset.svc);
+      price+=svcPrice(o);
+      tmin+=+(o.dataset.timeMin||o.dataset.time);
+      tmax+=+(o.dataset.timeMax||o.dataset.time);
+      chips.push(o.dataset.svc);
     });
-    price=Math.round(price*mult); time=+(time*Math.min(mult,1.4)).toFixed(1);
+    price=Math.round(price);
+    const fmtHrs=n=>+n.toFixed(1)+'';
+    const timeLabel=tmin===tmax?fmtHrs(tmin):fmtHrs(tmin)+'–'+fmtHrs(tmax);
     svcOpts.querySelectorAll('.opt').forEach(o=>{
       const b=o.querySelector('b');if(!b)return;
-      b.textContent='$'+Math.round(+o.dataset.price*mult);
+      b.textContent='$'+svcPrice(o);
     });
     sumPrice.textContent='$'+price.toLocaleString();
-    sumTime.textContent=time+' hrs';
+    sumTime.textContent=timeLabel+' hrs';
     sumVeh.textContent=veh;
     sumChips.innerHTML=chips.length?chips.map(c=>`<span>${c}</span>`).join(''):'<span>Select a service</span>';
     let tier='Essential', rec='Express Refresh';
@@ -289,7 +295,12 @@ window.addEventListener('scroll',()=>{
   vehOpts.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;
     vehOpts.querySelectorAll('.opt').forEach(x=>x.classList.remove('is-active'));o.classList.add('is-active');
     mult=+o.dataset.mult;veh=o.dataset.veh;calc();});
-  svcOpts.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;o.classList.toggle('is-active');calc();});
+  svcOpts.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;
+    if(o.dataset.group){const willActivate=!o.classList.contains('is-active');
+      svcOpts.querySelectorAll(`.opt[data-group="${o.dataset.group}"]`).forEach(x=>x.classList.remove('is-active'));
+      if(willActivate)o.classList.add('is-active');
+    }else{o.classList.toggle('is-active');}
+    calc();});
   calc();
 })();
 
@@ -312,13 +323,20 @@ window.addEventListener('scroll',()=>{
 (function(){
   const colors=['#00AEEF','#7c5cff','#ff6b6b','#23c98b','#ffb020','#ff5ca8'];
   const data=[
-    {n:'Betsy Page',    v:'Google Review',t:'Easy scheduling. Awesome service. Car looks great! I highly recommend them.',r:5},
-    {n:'Jennifer Zakis',v:'Google Review',t:'Marcus Quaker the Owner did an Absolutely Amazing job on our vehicles!! They look brand new!! He is also the hardest working and kindest young man!! I highly recommend him and his business!!',r:5},
-    {n:'Gretchen Pugh', v:'Kia Telluride', t:'Marcus did an amazing job on the interior of my Telluride! My 2020 vehicle looks brand new again! Excellent customer service & meticulous work! A great perk was that he comes right to your house! I didn\'t have to waste part of my day sitting at a shop waiting for my vehicle!',r:5},
-    {n:'Josh Wilson',   v:'Google Review',t:'If you neglect your car like I have and need it looking new again, give Marcus a call. You won\'t find someone with more attention to detail and meticulous precision for a more reasonable price around.',r:5},
-    {n:'Stacee Trapp',  v:'Jeep',         t:'I\'ve used MAQ detailing twice to clean the interior of my Jeep; and she was filthy. I couldn\'t believe how immaculate Marcus left my car. Highly recommend this very professional outfit.',r:5},
-    {n:'Jill Quaker',   v:'Google Review',t:'Marcus did a fabulous job on cleaning the inside of my vehicle, it looks better than when I first bought it at the dealership. Every nook and cranny were cleaned as well! Highly recommend him. It\'s worth every penny! You won\'t be disappointed!!',r:5},
-    {n:'Terrance Quaker',v:'Google Review',t:'Marcus did a great job and the attention to detail was outstanding. The car looked better than it did when I first bought it. Every surface was spotless, the paint had an amazing shine, and the interior looked brand new! Would highly recommend.',r:5}
+    {n:'Gretchen Pugh',   v:'Kia Telluride',    t:'Marcus did an amazing job on the interior of my Telluride! My 2020 vehicle looks brand new again! Excellent customer service & meticulous work! A great perk was that he comes right to your house! I didn\'t have to waste part of my day sitting at a shop waiting for my vehicle!',r:5},
+    {n:'Terrance Quaker', v:'Google Review',    t:'Marcus did a great job and the attention to detail was outstanding. The car looked better than it did when I first bought it. Every surface was spotless, the paint had an amazing shine, and the interior looked brand new! Would highly recommend.',r:5},
+    {n:'Josh Wilson',     v:'Google Review',    t:'If you neglect your car like I have and need it looking new again, give Marcus a call. You won\'t find someone with more attention to detail and meticulous precision for a more reasonable price around.',r:5},
+    {n:'Jennifer Zakis',  v:'Google Review',    t:'Marcus Quaker the Owner did an Absolutely Amazing job on our vehicles!! They look brand new!! He is also the hardest working and kindest young man!! I highly recommend him and his business!!',r:5},
+    {n:'Jill Quaker',     v:'Google Review',    t:'Marcus did a fabulous job on cleaning the inside of my vehicle, it looks better than when I first bought it at the dealership. Every nook and cranny were cleaned as well! Highly recommend him. It\'s worth every penny! You won\'t be disappointed!! Thanks so much.',r:5},
+    {n:'Brady Deneen',    v:'Pet Hair Removal', t:'He did a very good job cleaning my cars and trucks. There was no hair left at all and I have 2 dogs that shed a lot. I\'m very grateful for the work he did!',r:5},
+    {n:'Brad Hockenberry',v:'Bugatti',          t:'Marcus detailed my Bugatti last weekend and did an amazing job getting the cereal stains off the leather seats.',r:5},
+    {n:'Nash Ranck',      v:'Google Review',    t:'Marky showed up on time with a great personality! He really put in time and effort as if it was his own vehicle. I one hundred percent recommend to everyone!',r:5},
+    {n:'Chloe Greene',    v:'Interior Detail',  t:'Marcus did a great job on my interior detail. I had a large coffee stain on my seat and there is no trace left. Every surface was meticulously cleaned, and he comes to you! I recommend!',r:5},
+    {n:'Daryl Bartlett',  v:'Pet Hair Removal', t:'Marcus did an amazing job on my car! It has been covered in pet hair since the day I got it and he got every piece out! I highly recommend him and will be using him in the future!',r:5},
+    {n:'Debra Nyce',      v:'Google Review',    t:'So happy I reached out to Marcus! He scheduled my detailing right away, was very professional in providing all details about his services. Showed up right on time and worked really hard. My car is five years old and now looks "squeaky clean, like new!" Thank you Marcus.',r:5},
+    {n:'Jaylon Rain',     v:'Toyota 4Runner',   t:'Marcus did a fantastic job on my 4Runner, there is no trace of dog hair or my outdoor hobbies!',r:5},
+    {n:'Betsy Page',      v:'Google Review',    t:'Easy scheduling. Awesome service. Car looks great! I highly recommend them.',r:5},
+    {n:'Stacee Trapp',    v:'Jeep',             t:'I\'ve used MAQ detailing twice to clean the interior of my Jeep; and she was filthy. I couldn\'t believe how immaculate Marcus left my car. Highly recommend this very professional outfit.',r:5}
   ];
   const grid=document.getElementById('reviewsGrid');
   grid.innerHTML=data.map((d,i)=>`
@@ -399,7 +417,7 @@ window.addEventListener('scroll',()=>{
   const data=[
     ['How long does detailing take?','A standard detail takes 3–5 hours. Paint correction and ceramic coatings can take 1–2 full days depending on condition and package.'],
     ['What is ceramic coating?','A liquid polymer that chemically bonds to your paint, creating a durable, hydrophobic layer of protection with extreme gloss.'],
-    ['How long does ceramic coating last?','Our coatings range from 2 to 7 years depending on the system chosen and ongoing maintenance.'],
+    ['How long does ceramic coating last?','Our coatings range from 2 to 6 years depending on the system chosen and ongoing maintenance.'],
     ['Do you detail trucks and SUVs?','Absolutely. We service everything from compact sedans to lifted trucks, exotics, and commercial fleets.'],
     ['Mobile or shop service?','Both. Complimentary mobile service within 25 miles, plus our climate-controlled studio for correction and coatings.'],
     ['How often should I detail my vehicle?','We recommend a maintenance wash every 4–8 weeks, with a full detail twice a year to preserve your finish.']
@@ -425,11 +443,61 @@ window.addEventListener('scroll',()=>{
   slots.innerHTML=days.map((d,i)=>`<button type="button" class="slot ${full.includes(i)?'is-full':''} ${i===0?'is-active':''}">${d}</button>`).join('');
   slots.addEventListener('click',e=>{const s=e.target.closest('.slot');if(!s||s.classList.contains('is-full'))return;
     slots.querySelectorAll('.slot').forEach(x=>x.classList.remove('is-active'));s.classList.add('is-active');});
-  document.getElementById('bookingForm').addEventListener('submit',e=>{
+  /* ---- Autobidder lead integration ---- */
+  const AB_ENDPOINT='https://rep.autobidder.org/api/headless/estimate/ab_pub_EBPmnZpautOeRtyj5i2oLG-i95S6';
+  const AB_SERVICE_ID='2304';
+  const pkgMap={
+    'Interior Detailing':'Interior Detail',
+    'Full Detail Package':'Full Detail (Interior + Exterior)',
+    'Ceramic Coating':'Full Detail (Interior + Exterior)',
+    'Paint Correction':'Full Detail (Interior + Exterior)',
+    'Fleet / Multiple Vehicles':'Full Detail (Interior + Exterior)'
+  };
+  const vehType=txt=>{
+    const t=(txt||'').toLowerCase();
+    if(/\bvan\b/.test(t)) return 'Van / Large Truck';
+    if(/truck|pickup|f-?150|f-?250|silverado|sierra|\bram\b|tundra|tacoma|ranger/.test(t)) return 'Mid Size SUV / Truck';
+    if(/suv|tahoe|suburban|expedition|explorer|highlander|pilot|4runner|3rd row/.test(t)) return 'Large SUV / 3rd Row SUV';
+    if(/hatchback|crossover|cr-?v|rav4|rogue|escape/.test(t)) return 'Small SUV / Hatchback';
+    if(/coupe|2-?door|two door|convertible/.test(t)) return 'Coupe / Small Sedan';
+    return 'Sedan';
+  };
+  const form=document.getElementById('bookingForm');
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const msg=document.getElementById('formSuccess');msg.hidden=false;
-    e.target.querySelectorAll('input').forEach(i=>i.value='');
-    setTimeout(()=>msg.hidden=true,5000);
+    const msg=document.getElementById('formSuccess');
+    const btn=form.querySelector('button[type="submit"]');
+    const data=Object.fromEntries(new FormData(form).entries());
+    const svc=data.service||'';
+    const payload={
+      serviceId:AB_SERVICE_ID,
+      answers:{
+        vehicleType:vehType(data.vehicle),
+        servicePackage:pkgMap[svc]||'Full Detail (Interior + Exterior)',
+        vehicleCondition:'Moderate Dirt',
+        petHairLevel:'No Pet Hair',
+        addOnServices:svc==='Ceramic Coating'?['Ceramic Spray Sealant']:[],
+        excessContaminationServices:'none'
+      },
+      customer:{name:data.name||'',email:data.email||'',phone:data.phone||''}
+    };
+    const orig=btn.textContent;
+    btn.disabled=true; btn.textContent='Sending…';
+    try{
+      const res=await fetch(AB_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const json=await res.json().catch(()=>({}));
+      if(!res.ok||!json.success) throw new Error((json.error&&json.error.message)||'Request failed');
+      msg.style.color=''; msg.textContent='✓ Request received — a specialist will confirm shortly.';
+      msg.hidden=false;
+      form.querySelectorAll('input').forEach(i=>i.value='');
+    }catch(err){
+      msg.style.color='#ff6b6b';
+      msg.textContent='⚠ Couldn’t send your request — please call (717) 636-4330.';
+      msg.hidden=false;
+    }finally{
+      btn.disabled=false; btn.textContent=orig;
+      setTimeout(()=>{msg.hidden=true;},6000);
+    }
   });
 })();
 

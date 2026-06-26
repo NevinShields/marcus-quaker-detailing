@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=13" />
+  <link rel="stylesheet" href="css/styles.css?v=14" />
 </head>
 <body>
 
@@ -201,10 +201,11 @@
         <div class="builder__step">
           <h3 class="builder__h">02 · Services</h3>
           <div class="builder__opts builder__opts--svc" id="serviceOpts">
-            <button class="opt opt--svc is-active" data-svc="Interior" data-price="185" data-time="2.5">🧼<span>Interior Detail</span><b>$185</b></button>
-            <button class="opt opt--svc is-active" data-svc="Exterior" data-price="155" data-time="2">✨<span>Exterior Detail</span><b>$155</b></button>
-            <button class="opt opt--svc" data-svc="Paint Correction" data-price="625" data-time="8">💎<span>Paint Correction</span><b>$625</b></button>
-            <button class="opt opt--svc" data-svc="Ceramic Coating" data-price="1150" data-time="12">🛡️<span>Ceramic Coating</span><b>$1150</b></button>
+            <button class="opt opt--svc is-active" data-svc="Interior" data-price="200" data-price-truck="220" data-price-s-u-v="220" data-price-coupe="200" data-price-exotic="200" data-time="2.5" data-time-min="2" data-time-max="2.5">🧼<span>Interior Detail</span><b>$200</b></button>
+            <button class="opt opt--svc is-active" data-svc="Exterior" data-price="155" data-price-truck="200" data-price-s-u-v="200" data-price-coupe="200" data-price-exotic="200" data-time="2" data-time-min="2" data-time-max="2.5">✨<span>Exterior Detail</span><b>$155</b></button>
+            <button class="opt opt--svc" data-svc="Paint Correction" data-price="625" data-price-exotic="625" data-time="8">💎<span>Paint Correction</span><b>$625</b></button>
+            <button class="opt opt--svc" data-svc="Ceramic Coating (2-Year)" data-group="ceramic" data-price="1000" data-price-s-u-v="1100" data-price-truck="1100" data-price-coupe="1000" data-price-exotic="1000" data-time="8">🛡️<span>Ceramic · 2-Year</span><b>$1000</b></button>
+            <button class="opt opt--svc" data-svc="Ceramic Coating (6-Year)" data-group="ceramic" data-price="1300" data-price-s-u-v="1400" data-price-truck="1400" data-price-coupe="1300" data-price-exotic="1300" data-time="12">🛡️<span>Ceramic · 6-Year</span><b>$1300</b></button>
           </div>
         </div>
       </div>
@@ -217,7 +218,7 @@
           </div>
           <div class="dash__readouts">
             <div class="readout"><span class="readout__k">Estimated total</span><span class="readout__v" id="sumPrice">$340</span></div>
-            <div class="readout"><span class="readout__k">Time required</span><span class="readout__v" id="sumTime">4.5 hrs</span></div>
+            <div class="readout"><span class="readout__k">Time required</span><span class="readout__v" id="sumTime">4–5 hrs</span></div>
             <div class="readout"><span class="readout__k">Vehicle</span><span class="readout__v" id="sumVeh">Sedan</span></div>
           </div>
         </div>
@@ -299,7 +300,7 @@
       <div class="reviews__score">
         <div class="reviews__big">5.0</div>
         <div class="reviews__stars">★★★★★</div>
-        <div class="reviews__count">from 7 Google reviews</div>
+        <div class="reviews__count">from 14 Google reviews</div>
       </div>
       <div class="reviews__intro">
         <span class="eyebrow"><i class="dot"></i> Real clients. Real results.</span>
@@ -346,6 +347,27 @@
           <div class="benefit"><b>Hydrophobic</b><span>Water beads and sheets off instantly.</span></div>
           <div class="benefit"><b>Long-Term Value</b><span>Years of protection in a single application.</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SYSTEM X CERTIFICATION ============ -->
+  <section class="section certify" id="certify">
+    <div class="section__head" data-reveal>
+      <span class="eyebrow"><i class="dot"></i> Certified Installer</span>
+      <h2 class="section__title">System X <span class="grad-text">Ceramic Certified</span></h2>
+      <p class="section__lead">We're an officially certified System X® Ceramic installer — held to the manufacturer's exacting standards for surface prep, application, and finish.</p>
+    </div>
+    <div class="certify__card glass" data-reveal>
+      <div class="certify__badge">
+        <span class="certify__seal">SYSTEM X®</span>
+        <span class="certify__tag">Certified Installer</span>
+      </div>
+      <div class="certify__points">
+        <div class="benefit"><b>Manufacturer-Backed Warranty</b><span>Coatings we register carry System X's official warranty protection.</span></div>
+        <div class="benefit"><b>Factory-Trained Process</b><span>Certified prep, panel-by-panel application, and proper curing.</span></div>
+        <div class="benefit"><b>Genuine System X Products</b><span>Authentic, professional-grade ceramic — never gray-market substitutes.</span></div>
+        <div class="benefit"><b>Verified Standards</b><span>Held to the brand's quality benchmarks on every vehicle we coat.</span></div>
       </div>
     </div>
   </section>
@@ -400,6 +422,7 @@
       <form class="contact__form" id="bookingForm">
         <div class="field"><label>Full name</label><input type="text" name="name" placeholder="Alex Rivera" required></div>
         <div class="field"><label>Phone</label><input type="tel" name="phone" placeholder="(717) 000-0000" required></div>
+        <div class="field"><label>Email</label><input type="email" name="email" placeholder="you@email.com" required></div>
         <div class="field"><label>Vehicle</label><input type="text" name="vehicle" placeholder="2023 Porsche 911" ></div>
         <div class="field">
           <label>Service interest</label>
